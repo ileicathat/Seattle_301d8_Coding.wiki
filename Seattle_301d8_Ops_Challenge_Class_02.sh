@@ -3,10 +3,19 @@
 # Script: Ops 301 Class 02 Ops Challenge
 # Author: Justin R. Dotson
 # Date of latest revision: 05-31-23
-# Purpose: Ops Challenge - Conditionals
+# Purpose: Ops Challenge - Time and date stamp logging
         # Overview
-        # Conditionals allow your script to test whether a situation is true and then proceed accordingly.
+        
 
-        # Objectives
-        # Create a script that detects if a file or directory exists, then creates it if it does not exist.
-        # Your script must use at least one array, one loop, and one conditional.
+        
+# Get the current date and time
+current_date_log=$(date +"%Y-%m-%d_%H:%M:%S")
+
+# Set the destination filename with the current date and time appended
+destination_filename="systemlog_${current_date_log}.log"
+
+# Copy /var/log/syslog to the current working directory with the new filename
+cp /var/log/syslog "$destination_filename"
+
+# Display a message with the name of the copied file
+echo "Copied /var/log/syslog to $destination_filename"
