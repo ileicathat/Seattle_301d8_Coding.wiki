@@ -8,14 +8,14 @@
         
 
         
-# Get the current date and time
+#Get the current date and time
 current_date_log=$(date +"%Y-%m-%d_%H:%M:%S")
 
-# Set the destination filename with the current date and time appended
+#Set the destination filename with the current date and time appended
 destination_filename="systemlog_${current_date_log}.log"
 
-# Copy /var/log/syslog to the current working directory with the new filename
+#Copy /var/log/syslog to the current working directory with the new filename
 cp /var/log/syslog "$destination_filename"
 
-# Display a message with the name of the copied file
+#Display a message with the name of the copied file
 echo "Copied /var/log/syslog to $destination_filename"
